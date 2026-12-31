@@ -1,0 +1,58 @@
+{
+  "name": "capacitor-background-socket",
+  "version": "0.1.0",
+  "description": "Capacitor plugin: a WebSocket that survives Android WebView backgrounding. The socket lives in a native foreground service (OkHttp), the web layer falls back to the browser WebSocket with the same API, plus reconnect backoff and an offline queue.",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./web": {
+      "types": "./dist/web.d.ts",
+      "import": "./dist/web.js"
+    }
+  },
+  "files": [
+    "dist",
+    "android",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "tsc -p tsconfig.json && node --test",
+    "verify": "npm run build && npm test",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "capacitor",
+    "plugin",
+    "websocket",
+    "android",
+    "foreground-service",
+    "background",
+    "keepalive",
+    "reconnect"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "peerDependencies": {
+    "@capacitor/core": ">=7.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/core": "^9.2.1",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  },
+  "capacitor": {
+    "android": {
+      "src": "android/src/main"
+    }
+  }
+}
